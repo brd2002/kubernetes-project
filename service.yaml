@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: learning-1
+spec:
+  selector:
+    app: nginx
+  type: NodePort
+  ports:
+  - name: neginx-port
+    protocol: TCP
+    port: 8080 # this is port mapping
+    targetPort: 80 # this port in container where your app will be running
+
+    
+    # If you set the `spec.type` field to `NodePort` and you want a specific port number,
+    # you can specify a value in the `spec.ports[*].nodePort` field.
